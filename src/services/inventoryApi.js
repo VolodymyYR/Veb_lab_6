@@ -1,18 +1,33 @@
 import axios from 'axios';
 
-const API = axios.create({
-  baseURL: 'https://your-api-url.com/api', // Замініть на реальний URL
+const API_URL = 'http://localhost:3001'; // ЗАМІНИТИ НА РЕАЛЬНИЙ
+
+const api = axios.create({
+  baseURL: API_URL,
 });
 
 export const inventoryApi = {
-  getAll: () => API.get('/inventory'),
-  getById: (id) => API.get(`/inventory/${id}`),
-  create: (formData) => API.post('/register', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  updateText: (id, data) => API.put(`/inventory/${id}`, data),
-  updatePhoto: (id, formData) => API.put(`/inventory/${id}/photo`, formData, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  delete: (id) => API.delete(`/inventory/${id}`)
+  // Отримати все
+  getAll: () => api.get('/inventory'),
+  
+  // Отримати один за ID
+  getById: (id) => api.get(`/inventory/${id}`),
+  
+  // ВИПРАВЛЕНО: Створення (тепер відправляємо на /inventory як звичайний JSON)
+  create: (data) => api.post('/inventory', data),
+  
+  // Оновлення тексту (JSON)
+  updateText: (id, data) => api.put(`/inventory/${id}`, data),
+  
+  // ВИПРАВЛЕНО для лаби: Оновлення фото
+  // Оскільки json-server не вміє приймати файли, ми просто 
+  // оновлюємо поле з посиланням на картинку
+  updatePhoto: (id) => {
+    return api.patch(`/inventory/${id}`, { 
+      image_url: "https://loremflickr.com/320/240/tool" 
+    });
+  },
+  
+  // Видалення
+  delete: (id) => api.delete(`/inventory/${id}`),
 };

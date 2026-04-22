@@ -1,0 +1,6 @@
+.formContainer { max-width: 600px; margin: 40px auto; padding: 30px; background: white; border-radius: 12px; shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.group { margin-bottom: 20px; display: flex; flex-direction: column; }
+.label { font-weight: 600; margin-bottom: 8px; }
+.input { padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+.textarea { padding: 10px; border: 1px solid #ddd; border-radius: 6px; min-height: 100px; }
+.submitBtn { background: #28a745; color: white; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }

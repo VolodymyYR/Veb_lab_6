@@ -1,0 +1,23 @@
+{
+  "inventory": [
+    {
+      "id": "1",
+      "inventory_name": "Nintendo Switch OLED",
+      "description": "Портативна ігрова консоль з яскравим OLED-екраном та покращеною підставкою.",
+      "photo_url": "https://loremflickr.com/400/400/nintendo,switch"
+    },
+    {
+      "id": "2",
+      "inventory_name": "DualSense Edge",
+      "description": "Професійний бездротовий контролер для PS5 з можливістю повної кастомізації.",
+      "photo_url": "https://loremflickr.com/400/400/ps5,controller"
+    },
+    {
+      "id": "3",
+      "inventory_name": "Keychron K2 V2",
+      "description": "Механічна бездротова клавіатура з підсвіткою RGB та перемикачами Gateron Brown.",
+      "photo_url": "https://loremflickr.com/400/400/keyboard,mechanical"
+    }
+  ],
+  "favorites": []
+}
